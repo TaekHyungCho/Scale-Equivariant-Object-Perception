@@ -1,0 +1,23 @@
+image_root : tracking_data
+label_root : tracking_reid
+
+model : 'ResNet_SESN'
+
+# Dataloading
+batch_size : 16
+num_workers : 4
+input_size : [621,188]
+## Use mean/std values matching the pretrained backbone to ensure consistency
+## Below normalization config based on our pretraining setup. Modify if necessary.
+img_norm_cfg : 
+    'mean': [123.675, 116.28, 103.53]
+    'std': [58.395, 57.12, 57.375]
+bgr_to_rgb : True
+
+# Basis
+permute : False
+
+# Training
+epochs : 30
+initial_lr : 0.001
+warmup_epochs: 5
